@@ -1,0 +1,44 @@
+<header class="site-header">
+  <div class="header-container">
+    <div class="brand">
+      <a routerLink="/">
+        <span class="logo">🛍️</span>
+        EShop
+      </a>
+    </div>
+
+    <nav class="main-nav">
+      <a routerLink="/" [class.active]="isActive('/')">Home</a>
+      <a routerLink="/products" [class.active]="isActive('/products')">Products</a>
+      <a routerLink="/about" [class.active]="isActive('/about')">About</a>
+      <a routerLink="/contact" [class.active]="isActive('/contact')">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-bar">
+        <input
+          type="text"
+          placeholder="Search products..."
+          [(ngModel)]="searchQuery"
+          (keyup.enter)="onSearch()"
+        />
+        <button type="button" (click)="onSearch()" class="search-btn">🔍</button>
+      </div>
+
+      <a routerLink="/cart" class="cart-link">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" *ngIf="itemCount() > 0">{{ itemCount() }}</span>
+      </a>
+
+      <div class="user-menu">
+        <button class="user-btn" (click)="toggleUserMenu()">
+          <span class="user-icon">👤</span>
+        </button>
+        <div class="user-dropdown" [class.show]="showUserMenu">
+          <a href="#" class="dropdown-item">Login</a>
+          <a href="#" class="dropdown-item">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

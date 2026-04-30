@@ -1,0 +1,26 @@
+<section class="product-detail" *ngIf="product">
+  <div class="detail-image">
+    <img [src]="product.imageUrl" [alt]="product.name" />
+  </div>
+  <div class="detail-content">
+    <p class="category">{{ product.category }}</p>
+    <h2>{{ product.name }}</h2>
+    <div class="meta">
+      <span class="rating">★ {{ product.rating }}</span>
+      <span class="stock" [class.out-of-stock]="product.stock === 0">
+        {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' }}
+      </span>
+    </div>
+    <p>{{ product.description }}</p>
+    <div class="purchase-row">
+      <strong>{{ product.price | currency: 'USD' }}</strong>
+      <label>
+        Qty
+        <input type="number" min="1" [max]="product.stock" [(ngModel)]="quantity" />
+      </label>
+    </div>
+    <button class="button" (click)="addToCart()" [disabled]="product.stock === 0">
+      Add to cart
+    </button>
+  </div>
+</section>

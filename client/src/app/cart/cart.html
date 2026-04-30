@@ -1,0 +1,54 @@
+<section class="cart-page">
+  <h2>Your cart</h2>
+
+  <div *ngIf="cartService.items().length === 0" class="empty-state">
+    <p>Your cart is empty.</p>
+    <a routerLink="/products" class="button">Browse products</a>
+  </div>
+
+  <table *ngIf="cartService.items().length > 0" class="cart-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Total</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cartService.items()">
+        <td>{{ item.product.name }}</td>
+        <td>
+          <input
+            type="number"
+            min="1"
+            [max]="item.product.stock"
+            [value]="item.quantity"
+            (change)="updateQuantity(item.product.id, $any($event.target).value)"
+          />
+        </td>
+        <td>{{ item.product.price | currency: 'USD' }}</td>
+        <td>{{ item.product.price * item.quantity | currency: 'USD' }}</td>
+        <td>
+          <button type="button" class="remove-button" (click)="cartService.remove(item.product.id)">
+            Remove
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="cartService.items().length > 0" class="cart-summary">
+    <div>
+      <strong>Total:</strong>
+      <span>{{ cartService.totalPrice() | currency: 'USD' }}</span>
+    </div>
+    <div class="actions">
+      <button class="button secondary" type="button" (click)="cartService.clear()">
+        Clear cart
+      </button>
+      <a routerLink="/checkout" class="button">Checkout</a>
+    </div>
+  </div>
+</section>

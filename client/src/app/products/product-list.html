@@ -1,0 +1,22 @@
+<section class="product-list">
+  <h2>Featured products</h2>
+
+  <div *ngIf="loading" class="loading">Loading products…</div>
+  <div *ngIf="!loading" class="product-grid">
+    <article *ngFor="let product of products" class="product-card">
+      <img [src]="product.imageUrl" [alt]="product.name" />
+      <div class="product-info">
+        <div class="product-meta">
+          <span class="category">{{ product.category }}</span>
+          <span class="rating">★ {{ product.rating }}</span>
+        </div>
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <div class="product-footer">
+          <strong>{{ product.price | currency: 'USD' }}</strong>
+          <a [routerLink]="['/products', product.id]" class="button">View</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

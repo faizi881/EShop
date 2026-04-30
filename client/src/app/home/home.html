@@ -1,0 +1,103 @@
+<!-- Hero Slider Section -->
+<app-hero-slider></app-hero-slider>
+
+<!-- Featured Products Section -->
+<section class="featured-products">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+      <p>Discover our most popular and highly-rated products</p>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading featured products...</p>
+    </div>
+
+    <div class="products-grid" *ngIf="!loading">
+      <article class="product-card" *ngFor="let product of featuredProducts">
+        <div class="product-image">
+          <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" />
+          <div class="product-overlay">
+            <a [routerLink]="['/products', product.id]" class="view-details-btn"> View Details </a>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">{{ product.category }}</div>
+          <h3 class="product-title">
+            <a [routerLink]="['/products', product.id]">{{ product.name }}</a>
+          </h3>
+          <p class="product-description">{{ product.description }}</p>
+          <div class="product-footer">
+            <div class="product-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating">{{ product.rating }}</span>
+            </div>
+            <div class="product-price">
+              <span class="price">{{ product.price | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-actions">
+      <a routerLink="/products" class="btn-primary">
+        View All Products
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories">
+  <div class="container">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <p>Find exactly what you're looking for</p>
+    </div>
+
+    <div class="categories-grid">
+      <a href="/products?category=Bags" class="category-card">
+        <div class="category-icon">🛍️</div>
+        <h3>Bags</h3>
+        <p>Premium leather and stylish accessories</p>
+      </a>
+
+      <a href="/products?category=Electronics" class="category-card">
+        <div class="category-icon">📱</div>
+        <h3>Electronics</h3>
+        <p>Latest gadgets and tech innovations</p>
+      </a>
+
+      <a href="/products?category=Wearables" class="category-card">
+        <div class="category-icon">⌚</div>
+        <h3>Wearables</h3>
+        <p>Smart watches and fitness trackers</p>
+      </a>
+
+      <a href="/products?category=Apparel" class="category-card">
+        <div class="category-icon">👕</div>
+        <h3>Apparel</h3>
+        <p>Comfortable and stylish clothing</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-content">
+      <div class="newsletter-text">
+        <h2>Stay Updated</h2>
+        <p>Subscribe to our newsletter for the latest products and exclusive offers</p>
+      </div>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email" class="email-input" />
+        <button type="submit" class="btn-primary">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</section>

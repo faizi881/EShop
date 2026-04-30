@@ -1,0 +1,40 @@
+<section class="hero-slider" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+  <div class="slider-container">
+    <div class="slides" [style.transform]="'translateX(-' + currentSlide * 100 + '%)'">
+      <div class="slide" *ngFor="let slide of slides; trackBy: trackBySlide">
+        <div class="slide-content">
+          <div class="slide-text">
+            <h1 class="slide-title">{{ slide.title }}</h1>
+            <p class="slide-description">{{ slide.description }}</p>
+            <a [routerLink]="slide.buttonLink" class="slide-button">
+              {{ slide.buttonText }}
+              <span class="arrow">→</span>
+            </a>
+          </div>
+          <div class="slide-image">
+            <img [src]="slide.imageUrl" [alt]="slide.title" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation arrows -->
+    <button class="nav-arrow nav-prev" (click)="prevSlide()" aria-label="Previous slide">
+      <span>‹</span>
+    </button>
+    <button class="nav-arrow nav-next" (click)="nextSlide()" aria-label="Next slide">
+      <span>›</span>
+    </button>
+
+    <!-- Dots indicator -->
+    <div class="dots">
+      <button
+        class="dot"
+        *ngFor="let slide of slides; let i = index"
+        [class.active]="i === currentSlide"
+        (click)="goToSlide(i)"
+        [attr.aria-label]="'Go to slide ' + (i + 1)"
+      ></button>
+    </div>
+  </div>
+</section>

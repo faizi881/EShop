@@ -1,0 +1,55 @@
+<section class="checkout-page">
+  <h2>Checkout</h2>
+
+  <div *ngIf="items.length === 0" class="empty-state">
+    <p>Your cart is empty. Add items before checking out.</p>
+    <a routerLink="/products" class="button">Browse products</a>
+  </div>
+
+  <form #orderForm="ngForm" *ngIf="items.length > 0" (ngSubmit)="submitOrder(orderForm)">
+    <div class="order-summary">
+      <h3>Order summary</h3>
+      <ul>
+        <li *ngFor="let item of items">
+          {{ item.quantity }} × {{ item.product.name }}
+          <span>{{ item.product.price * item.quantity | currency: 'USD' }}</span>
+        </li>
+      </ul>
+      <div class="total-row">
+        <strong>Total</strong>
+        <strong>{{ total | currency: 'USD' }}</strong>
+      </div>
+    </div>
+
+    <div class="checkout-form">
+      <h3>Shipping details</h3>
+      <label>
+        Full name
+        <input name="customerName" ngModel required placeholder="Jane Doe" />
+      </label>
+      <label>
+        Email address
+        <input type="email" name="email" ngModel required placeholder="jane@example.com" />
+      </label>
+      <label>
+        Shipping address
+        <textarea
+          name="shippingAddress"
+          ngModel
+          required
+          placeholder="123 Main St, City, Country"
+        ></textarea>
+      </label>
+      <button type="submit" class="button" [disabled]="orderForm.invalid">Place order</button>
+    </div>
+  </form>
+
+  <section *ngIf="success" class="confirmation">
+    <h3>Thank you!</h3>
+    <p>{{ message }}</p>
+    <p *ngIf="orderId">
+      Order reference: <strong>{{ orderId }}</strong>
+    </p>
+    <a routerLink="/" class="button">Continue shopping</a>
+  </section>
+</section>
